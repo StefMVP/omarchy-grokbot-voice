@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.webp">
-  <img src="docs/readme/banner-light.webp" width="100%" alt="A live Grok Bot voice call pill with a voice wave, a 0:12 timer, a mute button and a hang-up button, over an editor that keeps keyboard focus">
+  <img src="docs/readme/banner-light.webp" width="100%" alt="SUPER and grave keys pressed on a keyboard open the live Grok Bot call pill with a voice wave, a 0:12 timer, a mute button and a hang-up button">
 </picture>
 
 # omarchy-grokbot-voice
@@ -15,8 +15,8 @@ Start, mute and end Grok Bot voice calls from an Omarchy hotkey. Keyboard focus 
 - **Two buttons.** Mute the microphone or hang up from the pill.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/preview.png">
-  <img src="docs/preview.png" width="440" alt="Call pill states: connecting, live with voice wave, joining, muted, check app audio and debug port closed">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/states.webp">
+  <img src="docs/readme/states.webp" width="400" alt="Call pill states: connecting, live with voice wave, joining, muted, check app audio and debug port closed">
 </picture>
 
 ## Quick start

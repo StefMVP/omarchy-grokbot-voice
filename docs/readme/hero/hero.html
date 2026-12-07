@@ -2,68 +2,96 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>grokbot-voice hero</title>
+<title>omarchy-grokbot-voice hero</title>
 <link rel="stylesheet" href="hero.css">
 <style>
-  :root { --accent: #d4472b; }
-  @media (prefers-color-scheme: dark) { :root { --accent: #f07a5f; } }
-  .editor { left: 48px; top: 56px; width: 640px; }
-  .editor pre { padding: 14px 18px; font-size: 14px; font-variant-ligatures: none; }
-  .editor .ln { color: var(--ink-3); display: inline-block; width: 26px; }
-  .caret { display: inline-block; width: 2px; height: 17px; background: var(--accent); vertical-align: -3px; }
-  .focus { font-size: 12px; font-weight: 600; color: var(--accent); }
-  .pill {
-    position: absolute; left: 92px; top: 300px;
-    width: 520px; height: 110px; border-radius: 55px;
-    background: #1f1f1f; border: 1px solid rgba(245,245,245,0.07);
-    box-shadow: 0 0 0 1px rgba(0,0,0,0.25), 0 12px 24px -8px rgba(0,0,0,0.35), 0 40px 70px -24px rgba(0,0,0,0.55);
-    display: flex; align-items: center; gap: 14px; padding: 0 16px 0 22px;
-    font-family: var(--sans); color: #f5f5f5;
+  :root { --accent: #0891b2; --cap: #ffffff; --cap-side: #dfe2e8; --cap-front: #cfd3db; --base: #e9ecf1; --base-side: #d3d7df; --base-front: #c3c8d1; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #4cc6e0; --cap: #1d2128; --cap-side: #14171c; --cap-front: #101317; --base: #161a1f; --base-side: #0f1215; --base-front: #0b0d10; } }
+  body {
+    background:
+      radial-gradient(520px 360px at 80% 62%, color-mix(in oklab, var(--accent) 8%, transparent), transparent 70%),
+      var(--bg);
   }
-  .wave { position: relative; width: 256px; height: 72px; }
-  .wave::before { content: ""; position: absolute; left: 0; right: 0; top: 35px; height: 2px; border-radius: 1px; background: #f69412; }
-  .wave .peaks { position: absolute; right: 0; top: 0; bottom: 0; display: flex; align-items: center; gap: 4px; }
-  .wave .peaks i { display: block; width: 4px; border-radius: 2px; background: #f69412; }
-  .time { font-size: 16px; color: rgba(245,245,245,0.55); font-variant-numeric: tabular-nums; width: 44px; }
-  .btn { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; margin-left: auto; }
-  .btn + .btn { margin-left: 0; }
-  .btn.mic { background: rgba(245,245,245,0.06); }
+  .word { font-feature-settings: "cv11"; }
+  .scene { position: absolute; left: 600px; top: 250px; width: 560px; height: 260px; perspective: none; }
+  .plane { position: absolute; left: 70px; top: 20px; width: 440px; height: 180px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-30deg); }
+  .slab { position: absolute; transform-style: preserve-3d; }
+  .slab > .top, .slab > .front, .slab > .left { position: absolute; }
+  .slab > .top { inset: 0; transform: translateZ(var(--h)); border-radius: 6px; }
+  .slab > .front { left: 0; right: 0; bottom: 0; height: var(--h); transform-origin: bottom; transform: rotateX(-90deg); }
+  .slab > .left { left: 0; top: 0; bottom: 0; width: var(--h); transform-origin: left; transform: rotateY(-90deg); }
+  .base { --h: 16px; left: 0; top: 0; width: 440px; height: 180px; }
+  .base > .top { background: var(--base); border-radius: 14px; box-shadow: 0 0 0 1px var(--edge); }
+  .base > .front { background: var(--base-front); }
+  .base > .left { background: var(--base-side); }
+  .key { --h: 30px; width: 64px; height: 64px; }
+  .key > .top { background: var(--cap); box-shadow: 0 0 0 1px var(--edge), inset 0 -3px 0 rgba(0,0,0,0.04); border-radius: 9px;
+    display: grid; place-items: center; font-size: 15px; font-weight: 650; color: var(--ink-2); }
+  .key > .front { background: var(--cap-front); }
+  .key > .left { background: var(--cap-side); }
+  .key.wide { width: 116px; }
+  .key.hit { --h: 24px; }
+  .key.hit > .top { background: var(--accent); color: #fff; box-shadow: none; font-size: 13px; }
+  .key .two { display: grid; gap: 0; text-align: center; font-family: var(--mono); font-size: 32px; font-weight: 800; line-height: 0.7; padding-top: 6px; }
+  .key .grave { font-family: var(--mono); font-size: 40px; font-weight: 800; line-height: 1; transform: translate(0, 8px); }
+  .key.hit > .front { background: color-mix(in oklab, var(--accent) 70%, #000); }
+  .key.hit > .left { background: color-mix(in oklab, var(--accent) 82%, #000); }
+  .key .t { transform: rotate(0deg); }
+
+  .pill {
+    position: absolute; left: 640px; top: 92px; width: 400px; height: 84px;
+    transform: scale(1.1); transform-origin: left top;
+    border-radius: 42px; background: #1f1f1f; border: 1px solid rgba(245,245,245,0.06);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.2), 0 14px 30px -10px rgba(0,0,0,0.45), 0 40px 70px -30px rgba(0,0,0,0.5);
+    display: flex; align-items: center; gap: 10px; padding: 0 12px; font-family: var(--sans);
+  }
+  .wave { position: relative; width: 196px; height: 56px; flex: none; }
+  .wave::before { content: ""; position: absolute; left: 0; right: 0; top: 27px; height: 2px; border-radius: 1px; background: #f69412; }
+  .wave .peaks { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 3px; }
+  .wave .peaks i { display: block; width: 3px; border-radius: 1.5px; background: #f69412; }
+  .time { flex: 1; font-size: 13px; color: rgba(245,245,245,0.54); font-variant-numeric: tabular-nums; }
+  .btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+  .btn.mic { background: rgba(245,245,245,0.04); }
   .btn.end { background: #cf2b35; }
-  .btn svg { width: 26px; height: 26px; }
+  @media (prefers-color-scheme: dark) { .key.hit > .top { color: #0d0f12; } .pill { border-color: rgba(245,245,245,0.1); } }
+  svg.link { position: absolute; left: 0; top: 0; width: 1280px; height: 560px; }
 </style>
 </head>
 <body>
   <section class="copy">
-    <div class="mark"><i>G</i>grokbot-voice</div>
+    <div class="word">omarchy-grokbot-voice<span>.</span></div>
     <h1>Talk to Grok Bot from one hotkey.</h1>
-    <p class="sub">A small call pill on your Omarchy desktop. Your keyboard stays in the app you use.</p>
-    <div class="proof">
-      <div><b>1</b><span>hotkey per call</span></div>
-      <div><b>2</b><span>pill buttons</span></div>
-      <div><b>0</b><span>focus changes</span></div>
-    </div>
+    <p class="sub">A small call pill on top. Your keyboard stays in your app.</p>
   </section>
 
-  <div class="stage">
-    <div class="card editor">
-      <header><b>nvim</b><span>acme/shop/cart.ts</span><span class="end focus">keyboard focus</span></header>
-      <pre class="mono"><span class="ln">12</span>export function total(cart: Cart) {
-<span class="ln">13</span>  const sum = cart.items.reduce(
-<span class="ln">14</span>    (n, item) =&gt; n + item.price, 0);
-<span class="ln">15</span>  return sum + tax(sum)<span class="caret"></span>
-<span class="ln">16</span>}
-<span class="ln">17</span>
-<span class="ln">18</span><span class="dim">// SUPER + grave: start or end the call</span></pre>
-    </div>
+  <svg class="link" aria-hidden="true">
+    <path d="M726 198 L726 332" stroke="var(--accent)" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round" fill="none"/>
+  </svg>
 
-    <div class="pill">
-      <div class="wave"><div class="peaks">
-        <i style="height:14px"></i><i style="height:30px"></i><i style="height:52px"></i><i style="height:66px"></i><i style="height:48px"></i><i style="height:60px"></i><i style="height:70px"></i><i style="height:44px"></i><i style="height:58px"></i><i style="height:36px"></i><i style="height:62px"></i><i style="height:50px"></i><i style="height:28px"></i><i style="height:40px"></i><i style="height:18px"></i>
-      </div></div>
-      <span class="time">0:12</span>
-      <span class="btn mic"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(245,245,245,0.64)" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
-      <span class="btn end"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+  <div class="scene">
+    <div class="plane">
+      <div class="slab base"><div class="front"></div><div class="left"></div><div class="top"></div></div>
+      <div class="slab key hit" style="left:22px; top:22px; transform: translateZ(16px)"><div class="front"></div><div class="left"></div><div class="top"><span class="two"><b>~</b><b>`</b></span></div></div>
+      <div class="slab key" style="left:100px; top:22px; transform: translateZ(16px)"><div class="front"></div><div class="left"></div><div class="top">1</div></div>
+      <div class="slab key" style="left:178px; top:22px; transform: translateZ(16px)"><div class="front"></div><div class="left"></div><div class="top">2</div></div>
+      <div class="slab key" style="left:256px; top:22px; transform: translateZ(16px)"><div class="front"></div><div class="left"></div><div class="top">3</div></div>
+      <div class="slab key" style="left:334px; top:22px; transform: translateZ(16px)"><div class="front"></div><div class="left"></div><div class="top">4</div></div>
+      <div class="slab key" style="left:22px; top:96px; transform: translateZ(16px)"><div class="front"></div><div class="left"></div><div class="top">ctrl</div></div>
+      <div class="slab key hit" style="left:100px; top:96px; transform: translateZ(16px)"><div class="front"></div><div class="left"></div><div class="top">SUPER</div></div>
+      <div class="slab key" style="left:178px; top:96px; transform: translateZ(16px)"><div class="front"></div><div class="left"></div><div class="top">alt</div></div>
+      <div class="slab key wide" style="left:256px; top:96px; width:142px; transform: translateZ(16px)"><div class="front"></div><div class="left"></div><div class="top"></div></div>
     </div>
   </div>
+
+  <div class="pill">
+    <div class="wave"><div class="peaks" id="peaks"></div></div>
+    <span class="time">0:12</span>
+    <span class="btn mic"><svg width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="rgba(245,245,245,0.64)" stroke-width="1.8" stroke-linecap="round"><path d="M9 2.2a3.1 3.1 0 0 1 3.1 3.1v5.2a3.1 3.1 0 0 1-6.2 0V5.3A3.1 3.1 0 0 1 9 2.2Z"/><path d="M2.6 9.6a6.4 6.4 0 0 0 12.8 0M9 16v3.4M5.8 19.4h6.4"/></svg></span>
+    <span class="btn end"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#f5f5f5" stroke-width="2" stroke-linecap="round"><path d="M2.5 2.5 13.5 13.5M13.5 2.5 2.5 13.5"/></svg></span>
+  </div>
+  <script>
+    const lv = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,.18,.42,.66,.8,.58,.72,.9,.62,.4,.74,.86,.52,.68,.44,.3,.5,.22];
+    document.getElementById("peaks").innerHTML = lv.map(l => `<i style="height:${2 + 54 * l}px"></i>`).join("");
+  </script>
 </body>
 </html>
