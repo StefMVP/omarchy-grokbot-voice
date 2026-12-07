@@ -1,10 +1,25 @@
-# Grok Bot Voice
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.webp">
+  <img src="docs/readme/banner-light.webp" width="100%" alt="A live Grok Bot voice call pill with a voice wave, a 0:12 timer, a mute button and a hang-up button, over an editor that keeps keyboard focus">
+</picture>
 
-Start, mute and end Grok Bot voice calls from an Omarchy hotkey without changing keyboard focus.
+# omarchy-grokbot-voice
 
-![Voice call controls](docs/preview.png)
+Start, mute and end Grok Bot voice calls from an Omarchy hotkey. Keyboard focus stays in your current app.
 
-## Install
+## Why
+
+- **One key.** Press the hotkey to start a call. Press it again to end the call.
+- **Focus stays.** The pill shows on top, but your keyboard stays in the app you use.
+- **Live state.** The pill shows connect progress, a voice wave from PipeWire, the call time and audio or connection errors.
+- **Two buttons.** Mute the microphone or hang up from the pill.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/preview.png">
+  <img src="docs/preview.png" width="440" alt="Call pill states: connecting, live with voice wave, joining, muted, check app audio and debug port closed">
+</picture>
+
+## Quick start
 
 Requires Omarchy, Node.js 24 or later, socat and flock. Sign in to Grok Bot.
 
@@ -63,3 +78,7 @@ hyprctl configerrors
 ```
 
 Uninstall keeps the checkout and settings. Run `grokbot-voice --help` for commands.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

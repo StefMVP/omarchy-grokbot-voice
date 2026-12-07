@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>grokbot-voice hero</title>
+<link rel="stylesheet" href="hero.css">
+<style>
+  :root { --accent: #d4472b; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #f07a5f; } }
+  .editor { left: 48px; top: 56px; width: 640px; }
+  .editor pre { padding: 14px 18px; font-size: 14px; font-variant-ligatures: none; }
+  .editor .ln { color: var(--ink-3); display: inline-block; width: 26px; }
+  .caret { display: inline-block; width: 2px; height: 17px; background: var(--accent); vertical-align: -3px; }
+  .focus { font-size: 12px; font-weight: 600; color: var(--accent); }
+  .pill {
+    position: absolute; left: 92px; top: 300px;
+    width: 520px; height: 110px; border-radius: 55px;
+    background: #1f1f1f; border: 1px solid rgba(245,245,245,0.07);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.25), 0 12px 24px -8px rgba(0,0,0,0.35), 0 40px 70px -24px rgba(0,0,0,0.55);
+    display: flex; align-items: center; gap: 14px; padding: 0 16px 0 22px;
+    font-family: var(--sans); color: #f5f5f5;
+  }
+  .wave { position: relative; width: 256px; height: 72px; }
+  .wave::before { content: ""; position: absolute; left: 0; right: 0; top: 35px; height: 2px; border-radius: 1px; background: #f69412; }
+  .wave .peaks { position: absolute; right: 0; top: 0; bottom: 0; display: flex; align-items: center; gap: 4px; }
+  .wave .peaks i { display: block; width: 4px; border-radius: 2px; background: #f69412; }
+  .time { font-size: 16px; color: rgba(245,245,245,0.55); font-variant-numeric: tabular-nums; width: 44px; }
+  .btn { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; margin-left: auto; }
+  .btn + .btn { margin-left: 0; }
+  .btn.mic { background: rgba(245,245,245,0.06); }
+  .btn.end { background: #cf2b35; }
+  .btn svg { width: 26px; height: 26px; }
+</style>
+</head>
+<body>
+  <section class="copy">
+    <div class="mark"><i>G</i>grokbot-voice</div>
+    <h1>Talk to Grok Bot from one hotkey.</h1>
+    <p class="sub">A small call pill on your Omarchy desktop. Your keyboard stays in the app you use.</p>
+    <div class="proof">
+      <div><b>1</b><span>hotkey per call</span></div>
+      <div><b>2</b><span>pill buttons</span></div>
+      <div><b>0</b><span>focus changes</span></div>
+    </div>
+  </section>
+
+  <div class="stage">
+    <div class="card editor">
+      <header><b>nvim</b><span>acme/shop/cart.ts</span><span class="end focus">keyboard focus</span></header>
+      <pre class="mono"><span class="ln">12</span>export function total(cart: Cart) {
+<span class="ln">13</span>  const sum = cart.items.reduce(
+<span class="ln">14</span>    (n, item) =&gt; n + item.price, 0);
+<span class="ln">15</span>  return sum + tax(sum)<span class="caret"></span>
+<span class="ln">16</span>}
+<span class="ln">17</span>
+<span class="ln">18</span><span class="dim">// SUPER + grave: start or end the call</span></pre>
+    </div>
+
+    <div class="pill">
+      <div class="wave"><div class="peaks">
+        <i style="height:14px"></i><i style="height:30px"></i><i style="height:52px"></i><i style="height:66px"></i><i style="height:48px"></i><i style="height:60px"></i><i style="height:70px"></i><i style="height:44px"></i><i style="height:58px"></i><i style="height:36px"></i><i style="height:62px"></i><i style="height:50px"></i><i style="height:28px"></i><i style="height:40px"></i><i style="height:18px"></i>
+      </div></div>
+      <span class="time">0:12</span>
+      <span class="btn mic"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(245,245,245,0.64)" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
+      <span class="btn end"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+    </div>
+  </div>
+</body>
+</html>
